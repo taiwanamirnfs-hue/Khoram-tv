@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>KHORAM TV | پوشش ویژه - سقوط حکومت پورولی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #0a1f3f;
+            --navy: #0d2b5e;
+            --primary-blue: #1a56b0;
+            --soft-blue: #3b82c4;
+            --light-blue: #e8f0fe;
+            --accent-red: #c92a2a;
+            --gold: #c9a24e;
+            --gold-light: #e0c87c;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --input-border: #ccd5e0;
+            --input-bg: rgba(0,0,0,0.02);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+            --shadow: 0 4px 12px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.07);
+            --shadow-lg: 0 12px 30px rgba(0,0,0,0.08);
+            --radius: 18px;
+            --radius-sm: 12px;
+            --transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body.dark {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --glass-bg: rgba(15, 23, 42, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --gray-50: #1e293b;
+            --gray-100: #1e293b;
+            --gray-200: #334155;
+            --white: #1e293b;
+            --deep-blue: #e2e8f0;
+            --navy: #cbd5e1;
+            --primary-blue: #60a5fa;
+            --gray-600: #94a3b8;
+            --input-border: var(--glass-border);
+            --input-bg: rgba(255,255,255,0.1);
+            --shadow: 0 4px 12px rgba(0,0,0,0.25);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.35);
+            --shadow-lg: 0 12px 30px rgba(0,0,0,0.45);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 15% 25%, rgba(26, 86, 176, 0.04) 0%, transparent 55%),
+                              radial-gradient(circle at 85% 75%, rgba(26, 86, 176, 0.05) 0%, transparent 55%),
+                              radial-gradient(circle at 50% 50%, rgba(201, 162, 78, 0.03) 0%, transparent 60%);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* غیرفعال کردن transition حین اسکرول */
+        body.is-scrolling * {
+            transition: none !important;
+        }
+
+        .progress-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 2000;
+            background: rgba(255,255,255,0.1);
+            will-change: transform;
+        }
+        .progress-bar {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--gold));
+            box-shadow: 0 0 8px var(--gold);
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.1s linear;
+        }
+
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 30px; z-index: 1500;
+            width: 48px; height: 48px; border-radius: 50%;
+            background: rgba(10,31,63,0.8); backdrop-filter: blur(10px);
+            border: 2px solid var(--gold); color: var(--gold);
+            font-size: 1.8rem; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            contain: layout style;
+        }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+
+        .fab-container { position: fixed; bottom: 30px; left: 30px; z-index: 1500; contain: layout style; }
+        .fab-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+            z-index: 1499; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .fab-overlay.active { opacity: 1; pointer-events: auto; }
+        .fab-main {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--gold));
+            border: none; color: white; font-size: 1.8rem; display: flex;
+            align-items: center; justify-content: center; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35); position: relative; z-index: 1501;
+            transition: transform 0.3s; contain: layout style;
+        }
+        .fab-main.expanded { transform: rotate(45deg); }
+        .fab-actions {
+            position: absolute; bottom: 70px; left: 0;
+            display: flex; flex-direction: column; gap: 10px; align-items: center;
+            pointer-events: none; opacity: 0; transform: translateY(10px);
+            transition: opacity 0.3s, transform 0.3s; z-index: 1500;
+        }
+        .fab-actions.active { pointer-events: auto; opacity: 1; transform: translateY(0); }
+        .fab-action-btn {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(10,31,63,0.85); backdrop-filter: blur(8px);
+            border: 2px solid var(--gold); color: var(--gold);
+            font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            transition: 0.2s; contain: layout style;
+        }
+
+        .live-bar { background: linear-gradient(90deg, #7a1616, #b91c1c, var(--accent-red)); color: white; text-align: center; padding: 10px 15px; font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 2px solid rgba(255,255,255,0.3); box-shadow: 0 4px 12px rgba(201, 42, 42, 0.3); }
+        .live-dot { width: 12px; height: 12px; background: white; border-radius: 50%; animation: pulse 1.2s infinite; box-shadow: 0 0 12px rgba(255,255,255,0.9); }
+        @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(1.4); } 100% { opacity: 1; transform: scale(1); } }
+
+        .main-header {
+            background: rgba(10, 31, 63, 0.85); backdrop-filter: blur(15px);
+            padding: 24px 20px 20px; text-align: center;
+            border-bottom: 2px solid rgba(255,255,255,0.15); box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            position: sticky; top: 0; z-index: 50; will-change: transform; contain: layout style;
+        }
+        .logo-area { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .logo-img { width: 60px; height: 60px; object-fit: contain; border-radius: 50%; background: white; padding: 6px; border: 1px solid var(--gold); box-shadow: 0 0 10px rgba(201, 162, 78, 0.25), 0 4px 8px rgba(0,0,0,0.15); transition: var(--transition); }
+        .site-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; background: linear-gradient(180deg, #ffffff 0%, #e0c87c 80%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 3px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); animation: liveGlow 2.5s ease-in-out infinite; }
+        @keyframes liveGlow { 0%, 100% { text-shadow: 0 0 10px rgba(201, 162, 78, 0.4), 0 0 20px rgba(201, 162, 78, 0.2); } 50% { text-shadow: 0 0 15px rgba(201, 162, 78, 0.7), 0 0 30px rgba(201, 162, 78, 0.5), 0 0 45px rgba(255,255,255,0.3); } }
+        .navbar { background: rgba(13, 43, 94, 0.9); backdrop-filter: blur(10px); padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.25); box-shadow: 0 4px 14px rgba(0,0,0,0.15); position: sticky; top: 110px; z-index: 45; contain: layout style; }
+        .nav-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 28px; list-style: none; padding: 0 15px; }
+        .nav-links li a { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 600; font-size: 1rem; padding: 6px 12px; border-radius: 20px; transition: var(--transition); white-space: nowrap; background: rgba(255,255,255,0); }
+        .nav-links li a:hover { background: rgba(255,255,255,0.2); color: white; box-shadow: 0 0 12px rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+        .container { max-width: 1340px; margin: 0 auto; padding: 36px 20px; }
+        .glass-card {
+            background: var(--glass-bg); backdrop-filter: blur(20px);
+            border-radius: 24px; border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-lg); transition: var(--transition);
+            padding: 32px; margin-bottom: 36px; contain: layout style;
+        }
+        .breaking-tag { display: inline-block; background: linear-gradient(135deg, #8b1a1a, var(--accent-red)); color: white; padding: 6px 22px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 18px; box-shadow: 0 6px 16px rgba(201, 42, 42, 0.4); }
+        .main-headline { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 900; color: var(--deep-blue); line-height: 1.2; margin-bottom: 14px; }
+        .sub-headline { font-size: 1.4rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 28px; padding-bottom: 18px; border-bottom: 2px dashed #d0d7e2; }
+        .report-text { font-size: 1.05rem; line-height: 2.1; }
+
+        .justice-title { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 900; color: var(--deep-blue); margin-bottom: 24px; }
+        .justice-img { width: 100%; max-height: 500px; object-fit: contain; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.08); background: transparent; }
+
+        .content-wrapper { display: grid; grid-template-columns: 1fr 370px; gap: 36px; margin-bottom: 48px; }
+        .sidebar { display: flex; flex-direction: column; gap: 28px; }
+        .sidebar-card { background: var(--card-bg); backdrop-filter: blur(15px); border-radius: 22px; padding: 24px; border: 1px solid var(--card-border); box-shadow: var(--shadow-md); transition: var(--transition); contain: layout style; }
+        .sidebar-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 800; color: var(--deep-blue); margin-bottom: 16px; border-right: 6px solid var(--gold); padding-right: 14px; }
+        .hot-news-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .hot-news-list li { padding: 14px 16px; background: linear-gradient(135deg, var(--white), var(--gray-50)); border-radius: 12px; font-weight: 500; font-size: 1rem; border-right: 5px solid var(--primary-blue); transition: var(--transition); color: var(--text-color); }
+
+        .search-container { text-align: center; margin: 0 0 20px; }
+        .search-input { width: 100%; max-width: 400px; padding: 12px 20px; border-radius: 30px; border: 2px solid var(--gold); background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); color: var(--text-color); font-size: 1rem; outline: none; transition: 0.3s; }
+
+        .accordion-section { margin: 40px 0; }
+        .accordion-item { border: 1px solid var(--glass-border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; background: var(--glass-bg); backdrop-filter: blur(12px); contain: layout style; }
+        .accordion-header { padding: 14px 20px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--deep-blue); }
+        .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; padding: 0 20px; color: var(--text-color); font-size: 0.95rem; line-height: 1.8; }
+        .accordion-body.open { max-height: 300px; padding: 10px 20px 16px; }
+
+        .bottom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; margin-top: 10px; }
+        .news-card { background: var(--card-bg); backdrop-filter: blur(12px); border-radius: 20px; overflow: hidden; border: 0.5px solid var(--card-border); box-shadow: var(--shadow); transition: var(--transition); display: flex; flex-direction: column; contain: layout style; }
+        .card-img { width: 100%; height: 180px; object-fit: cover; background: #e2e8f0; }
+        .card-body { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }
+        .card-title { font-weight: 700; font-size: 1.2rem; color: var(--navy); margin-bottom: 10px; }
+        .card-text { font-size: 0.95rem; color: var(--gray-600); line-height: 1.9; }
+
+        .key-persons-section { background: var(--card-bg); backdrop-filter: blur(15px); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold); padding: 52px 0; margin: 52px 0 0 0; contain: layout style; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 900; color: var(--deep-blue); text-align: center; margin-bottom: 42px; }
+        .persons-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .person-card { background: var(--card-bg); backdrop-filter: blur(15px); border-radius: 24px; padding: 30px 20px; text-align: center; border: 1px solid var(--card-border); box-shadow: var(--shadow-md); transition: var(--transition); contain: layout style; }
+        .person-avatar { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); background: #e2e8f0; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+        .person-name { font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+        .person-role { font-size: 0.95rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        .person-desc { font-size: 1rem; color: var(--gray-600); line-height: 1.9; }
+
+        .footer { background: rgba(10, 31, 63, 0.95); backdrop-filter: blur(20px); color: rgba(255,255,255,0.9); padding: 36px 20px; text-align: center; border-top: 4px solid var(--gold); box-shadow: 0 -8px 24px rgba(0,0,0,0.3); }
+        .footer-logos { display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; margin-bottom: 22px; }
+        .footer-logo { width: 80px; height: 80px; object-fit: contain; background: white; border-radius: 50%; padding: 10px; border: 1px solid var(--gold); box-shadow: 0 0 10px rgba(201, 162, 78, 0.15); transition: var(--transition); }
+        .copyright { font-size: 1rem; opacity: 0.9; letter-spacing: 0.8px; }
+
+        .comment-section, .ai-section { background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 24px; border: 1px solid var(--glass-border); box-shadow: var(--shadow-lg); padding: 28px; margin: 38px 0; contain: layout style; }
+        .comment-title, .ai-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 800; color: var(--deep-blue); margin-bottom: 18px; border-right: 5px solid var(--gold); padding-right: 15px; }
+        .comment-form, .ai-form { display: flex; flex-direction: column; gap: 14px; }
+        .comment-form input, .comment-form textarea, .ai-form input { padding: 13px 16px; border-radius: 12px; border: 1px solid var(--input-border); background: var(--input-bg); backdrop-filter: blur(8px); color: var(--text-color); font-family: 'Inter', sans-serif; font-size: 1rem; outline: none; transition: 0.3s; }
+        .comment-form textarea { min-height: 120px; resize: vertical; }
+        .comment-form button, .ai-form button { align-self: flex-end; padding: 11px 28px; background: linear-gradient(135deg, var(--primary-blue), var(--gold)); border: none; border-radius: 30px; color: white; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: 0.3s; }
+        .status-message, .ai-response { margin-top: 10px; font-weight: 500; }
+        .ai-response { background: rgba(255,255,255,0.05); padding: 14px; border-radius: 12px; border: 1px solid var(--glass-border); color: var(--text-color); }
+
+        @media print { /* ... */ }
+
+        @media (max-width: 1050px) {
+            .content-wrapper { grid-template-columns: 1fr; }
+            .main-headline { font-size: 2.6rem; }
+            .persons-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 650px) {
+            .site-title { font-size: 2.5rem; }
+            .navbar { top: 100px; }
+            .nav-links { overflow-x: auto; flex-wrap: nowrap; }
+            .bottom-grid { grid-template-columns: 1fr; }
+            .persons-grid { grid-template-columns: 1fr; }
+            /* کاهش blur برای موبایل */
+            .glass-card, .sidebar-card, .news-card, .person-card, .accordion-item, .comment-section, .ai-section {
+                backdrop-filter: blur(8px);
+            }
+        }
+    </style>
+</head>
+<body class="dark">
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="back-to-top" id="backToTop">↑</div>
+
+    <div class="fab-container">
+        <div class="fab-overlay" id="fabOverlay"></div>
+        <button class="fab-main" id="fabMain">⚙️</button>
+        <div class="fab-actions" id="fabActions">
+            <button class="fab-action-btn" id="themeToggle" title="تغییر تم">🌓</button>
+            <button class="fab-action-btn" id="printBtn" title="چاپ / PDF">🖨️</button>
+        </div>
+    </div>
+
+    <div class="live-bar"><span class="live-dot"></span> KHORAM TV LIVE • پخش زنده</div>
+    <header class="main-header">
+        <div class="logo-area">
+            <img src="1.jpg" alt="KHORAM TV Logo" class="logo-img">
+            <span class="site-title">KHORAM TV</span>
+        </div>
+    </header>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#">خانه</a></li>
+            <li><a href="#">اخبار فوری</a></li>
+            <li><a href="#">گزارش‌های ویژه</a></li>
+            <li><a href="#">جهان</a></li>
+            <li><a href="#">تحلیل سیاسی</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="glass-card">
+            <span class="breaking-tag">⚡ فوری</span>
+            <h1 class="main-headline">حکومت پورولی توسط سرتیپ حمیدی و ژنرال خرمی در هم کوبیده و منحل شد</h1>
+            <p class="sub-headline">سخنگوی نیروهای آزادی‌بخش: از این لحظه، پورولی آزاد است</p>
+            <div class="report-text">
+                <p>به گزارش خبرنگار اعزامی KHORAM TV، در یک عملیات برق‌آسا و هماهنگی کامل نیروها، آزادی‌بخش به فرماندهی سرتیپ حمیدی و ژنرال خرمی، حکومت دیکتاتوری پورولی که سال‌ها بر کشور سایه افکنده بود، سرنگون شد. براساس این گزارش، کاخ ریاستی به تصرف نیروهای آزادی درآمد و آخرین مقاومت‌های نیروهای دولتی نیز در هم شکسته شد. بر اساس اعلام سخنگوی نیروهای آزادی‌بخش، این حکومت منحل و تمامی نمادهای آن از کشور برچیده خواهد شد.</p>
+            </div>
+        </section>
+
+        <section class="glass-card">
+            <h2 class="justice-title">دست عدالت دامان رأس قدرت را گرفت</h2>
+            <img src="4.jpg" alt="دست عدالت" class="justice-img">
+        </section>
+
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="جستجو در اخبار...">
+        </div>
+
+        <div class="content-wrapper">
+            <aside class="sidebar">
+                <div class="sidebar-card"><h2 class="sidebar-title">سرمقاله روز</h2><p class="editorial-text"><strong>پایان یک دیکتاتوری، آغاز یک ملت</strong><br>امروز، پورولی از خواب سنگینی بیدار شد...</p></div>
+                <div class="sidebar-card">
+                    <h2 class="sidebar-title">تیترهای داغ امروز</h2>
+                    <ul class="hot-news-list">
+                        <li>سرتیپ حمیدی: هدف ما قدرت نیست، آزادی مردم پورولی است</li>
+                        <li>ژنرال خرمی: ارتش پورولی با مردم است، نه با دیکتاتور</li>
+                        <li>مردم در خیابان‌ها جشن آزادی برگزار کردند</li>
+                        <li>آینده پورولی؛ تشکیل شورای انتقالی برای اداره کشور</li>
+                    </ul>
+                </div>
+            </aside>
+            <div>
+                <div class="bottom-grid" id="newsGrid">
+                    <article class="news-card" data-title="شورای انتقالی اعلام شد" data-text="شورای انتقالی، به ریاست دکتر خرمی ، عرفان وحمیدی، با هدف اداره موقت کشور و برگزاری انتخابات آزاد در آینده نزدیک تشکیل شد.">
+                        <img src="5.jpg" alt="شورای انتقالی" class="card-img">
+                        <div class="card-body"><h3 class="card-title">شورای انتقالی اعلام شد</h3><p class="card-text">شورای انتقالی، به ریاست دکتر خرمی ، عرفان وحمیدی، با هدف اداره موقت کشور و برگزاری انتخابات آزاد در آینده نزدیک تشکیل شد.</p></div>
+                    </article>
+                    <article class="news-card" data-title="جشن‌های خیابانی" data-text="هزاران نفر از مردم پورولی در خیابان‌های شهرهای مختلف به جشن پیروزی پرداختند.">
+                        <img src="6.jpg" alt="جشن‌های خیابانی" class="card-img">
+                        <div class="card-body"><h3 class="card-title">جشن‌های خیابانی</h3><p class="card-text">هزاران نفر از مردم پورولی در خیابان‌های شهرهای مختلف به جشن پیروزی پرداختند.</p></div>
+                    </article>
+                    <article class="news-card" data-title="از زندان‌ها چه خبر؟" data-text="با سقوط حکومت، درهای زندان‌ها باز شد و صدها زندانی سیاسی آزاد شدند.">
+                        <img src="7.jpg" alt="زندان‌ها" class="card-img">
+                        <div class="card-body"><h3 class="card-title">از زندان‌ها چه خبر؟</h3><p class="card-text">با سقوط حکومت، درهای زندان‌ها باز شد و صدها زندانی سیاسی آزاد شدند.</p></div>
+                    </article>
+                    <article class="news-card" data-title="واکنش کشورهای جهان" data-text="کشورهای مختلف از مردم پورولی حمایت کرده و خواستار انتقال مسالمت‌آمیز قدرت شدند.">
+                        <img src="8.jpg" alt="واکنش جهانی" class="card-img">
+                        <div class="card-body"><h3 class="card-title">واکنش کشورهای جهان</h3><p class="card-text">کشورهای مختلف از مردم پورولی حمایت کرده و خواستار انتقال مسالمت‌آمیز قدرت شدند.</p></div>
+                    </article>
+                    <article class="news-card" data-title="عوامل سقوط حکومت" data-text="تحلیلگران سیاسی دلایل داخلی و خارجی سقوط این حکومت را بررسی کردند.">
+                        <img src="9.jpg" alt="تحلیل" class="card-img">
+                        <div class="card-body"><h3 class="card-title">عوامل سقوط حکومت</h3><p class="card-text">تحلیلگران سیاسی دلایل داخلی و خارجی سقوط این حکومت را بررسی کردند.</p></div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <section class="ai-section">
+            <h2 class="ai-title">🤖 از دستیار هوشمند KHORAM TV بپرس</h2>
+            <form class="ai-form" id="aiForm">
+                <input type="text" id="aiQuestion" placeholder="هر سوالی درباره کودتای ۳ جولای داری، اینجا بپرس...">
+                <button type="submit">بپرس</button>
+                <div class="ai-response" id="aiResponse" style="display:none;"></div>
+            </form>
+        </section>
+
+        <section class="accordion-section">
+            <h2 class="comment-title" style="margin-bottom:20px;">⏳ لحظه‌های کلیدی عملیات</h2>
+            <div class="accordion-item">
+                <div class="accordion-header">۳ جولای - آغاز عملیات <span>➕</span></div>
+                <div class="accordion-body">در ساعت ۴ بامداد، نیروهای آزادی‌بخش به فرماندهی ژنرال خرمی و سرتیپ حمیدی به کاخ ریاستی یورش بردند.</div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">۳ جولای - سقوط کاخ <span>➕</span></div>
+                <div class="accordion-body">تا ساعت ۶ صبح، کاخ ریاستی به تصرف کامل نیروهای انقلابی درآمد و پرچم جدید برافراشته شد.</div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">۳ جولای - آزادی زندانیان <span>➕</span></div>
+                <div class="accordion-body">همزمان با سقوط کاخ، زندان‌های سیاسی گشوده شدند و صدها زندانی آزاد شدند.</div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">۳ جولای - بیانیه پیروزی <span>➕</span></div>
+                <div class="accordion-body">ساعت ۸ صبح، سخنگوی نیروهای آزادی‌بخش در تلویزیون ملی اعلام کرد: «از این لحظه، پورولی آزاد است.»</div>
+            </div>
+        </section>
+
+        <section class="comment-section glass-card" style="margin-top:0;">
+            <h2 class="comment-title">💬 نظرات خود را با ما به اشتراک بگذارید</h2>
+            <form class="comment-form" id="commentForm">
+                <input type="text" id="commentName" placeholder="نام شما (اختیاری)" maxlength="50">
+                <textarea id="commentText" placeholder="نظرتان را بنویسید..." required></textarea>
+                <button type="submit">ارسال نظر</button>
+                <div class="status-message" id="statusMessage"></div>
+            </form>
+        </section>
+    </div>
+
+    <section class="key-persons-section">
+        <div class="container">
+            <h2 class="section-title">اشخاص مهم در کودتای ۳ جولای علیه دولت پورولی</h2>
+            <div class="persons-grid">
+                <div class="person-card"><img src="10.jpg" alt="ژنرال خرم" class="person-avatar"><h3 class="person-name">ژنرال خرم</h3><p class="person-role">عنصر نظامی کودتا</p><p class="person-desc">با حمله غافلگیرانه به نقاط پایتخت، کنترل پایتخت را در دست گرفت.</p></div>
+                <div class="person-card"><img src="11.jpg" alt="داکتر حمیدی" class="person-avatar"><h3 class="person-name">داکتر حمیدی</h3><p class="person-role">عنصر سیاسی کودتا</p><p class="person-desc">با کاهش قدرت های سیاسی پادشاه و همسو کردن نمایندگان مجلس فضای سیاسی کشور را برای کودتا آماده کرد.</p></div>
+                <div class="person-card"><img src="12.jpg" alt="داکتر عرفانچی" class="person-avatar"><h3 class="person-name">داکتر عرفانچی</h3><p class="person-role">هماهنگ کننده کودتا</p><p class="person-desc">با ایجاد هماهنگی میان بخش سیاسی و نظامی کودتا باعث پیروزی و به ثمر رسیدن کودتا شد.</p></div>
+                <div class="person-card"><img src="13.jpg" alt="شیخ الحنیف ابوبکر" class="person-avatar"><h3 class="person-name">شیخ الحنیف ابوبکر</h3><p class="person-role">عنصر انتحاری کودتا</p><p class="person-desc">با بمب گذاری در نقاط مهم از جمله کاخ سلطنتی حکومت را فلج و ناتوان کرد.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-logos">
+            <img src="14.jpg" alt="KHORAM TV" class="footer-logo">
+            <img src="15.jpg" alt="حکومت پورولی" class="footer-logo">
+        </div>
+        <p class="copyright">تمامی حقوق مادی و معنوی این وب‌سایت متعلق به شبکه خبری KHORAM TV می‌باشد.</p>
+    </footer>
+
+    <script>
+        const TELEGRAM_TOKEN = '8604212554:AAEz_GyjEEOealLCMsozoVjA4u2htdDZcGk';
+        const CHAT_ID = '1313494796';
+        const DIRECT_URL = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
+        const PROXY_URL = 'https://api.allorigins.win/raw?url=';
+
+        // غیرفعال کردن transition در حین اسکرول (کاهش لگ)
+        let scrollTimer;
+        window.addEventListener('scroll', () => {
+            document.body.classList.add('is-scrolling');
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(() => {
+                document.body.classList.remove('is-scrolling');
+            }, 100);
+        }, { passive: true });
+
+        const qaDatabase = [
+            { keywords: ['کودتا', '۳ جولای', 'عملیات', 'چی شد', 'چطور', 'سرنگونی', 'سقوط'], answer: 'ببین رفیق، ۳ جولای یه عملیات برق‌آسا بود که ژنرال خرمی و سرتیپ حمیدی انجام دادن. کاخ ریاستی گرفتن و حکومت دیکتاتوری رو سرنگون کردن. صبح ۳ جولای مردم با یه پورولی تازه بیدار شدن.' },
+            { keywords: ['ژنرال', 'خرمی', 'فرمانده', 'نظامی', 'کی بود', 'کیه'], answer: 'ژنرال خرمی فرمانده عملیات آزادسازی بود. یه نظامی باهوش که با حمله غافلگیرانه کنترل پایتخت رو گرفت. دستش درد نکنه!' },
+            { keywords: ['حمیدی', 'سرتیپ', 'سیاسی', 'مجلس', 'هماهنگ'], answer: 'سرتیپ حمیدی مغز سیاسی عملیات بود. کلی زحمت کشید تا نماینده‌ها رو همسو کنه و راه رو برای سقوط حکومت هموار کنه. واقعاً یه سیاستمدار تراز اول.' },
+            { keywords: ['عرفانچی', 'هماهنگ', 'اتصال', 'ارتباط'], answer: 'داکتر عرفانچی نقش هماهنگ‌کننده رو داشت. بین ژنرال خرمی و سرتیپ حمیدی ارتباط برقرار کرد تا همه چی به موقع پیش بره. کارش خیلی حساس بود.' },
+            { keywords: ['شیخ', 'ابوبکر', 'انتحاری', 'بمب', 'فلج'], answer: 'شیخ الحنیف ابوبکر مسئول عملیات انتحاری بود. با بمب‌گذاری توی جاهای حساس، عملاً حکومت رو قبل از حمله فلج کرد. شجاعت عجیبی می‌خواست.' },
+            { keywords: ['زندان', 'زندانی', 'آزاد', 'اسیر'], answer: 'بعد از سقوط، در زندان‌ها گشوده شد و کلی زندانی سیاسی بعد از سال‌ها آزاد شدن. صحنه‌های خیلی احساسی بود.' },
+            { keywords: ['نتیجه', 'آینده', 'بعد', 'الان', 'شورا', 'انتقالی'], answer: 'الان یه شورای انتقالی به ریاست خرمی، حمیدی و عرفانچی تشکیل شده. برنامه‌شون اینه که به‌زودی انتخابات آزاد برگزار کنن.' },
+            { keywords: ['جشن', 'مردم', 'خیابون', 'شادی', 'پیروزی'], answer: 'مردم پورولی بعد از سال‌ها ریختن توی خیابون‌ها و جشن گرفتن. پرچم‌های جدید دستشون بود و شعار آزادی سر می‌دادن.' },
+            { keywords: ['دلیل', 'چرا', 'انگیزه', 'هدف'], answer: 'دلیل اصلی این بود که مردم از دیکتاتوری خسته شده بودن. نبود آزادی، زندانی‌های سیاسی و فساد باعث شدن نیروهای آزادی‌بخش دست به کار بشن.' },
+            { keywords: ['جهان', 'واکنش', 'کشورها', 'حمایت'], answer: 'کشورهای زیادی از این کودتا حمایت کردن و خواستار انتقال مسالمت‌آمیز قدرت شدن. پورولی دوباره به نقشه جهان برگشت.' },
+            { keywords: ['سلام', 'خوبی', 'حال', 'احوال'], answer: 'سلام! خوبم، ممنون که سر زدی. هر سوالی درباره کودتای ۳ جولای داری، بپرس.' },
+            { keywords: ['متشکرم', 'ممنون', 'مرسی', 'تشکر'], answer: 'خواهش می‌کنم! خوشحالم که تونستم کمک کنم. هر وقت سوال دیگه‌ای داشتی، من اینجام.' },
+            { keywords: ['خداحافظ', 'خدا حافظ', 'بدرود', 'می‌رم'], answer: 'خدانگهدار رفیق! منتظرتم تا دوباره برگردی و گپی بزنیم.' },
+            { keywords: ['کی', 'تاریخ', 'ساعت', 'روز'], answer: 'عملیات در تاریخ ۳ جولای و ساعات اولیه صبح شروع شد. تا قبل از ظهر همه چی تموم شده بود.' },
+            { keywords: ['چی', 'چیست', 'توضیح', 'بگو'], answer: 'هر چیزی که می‌خوای بدونی رو بپرس. من اینجام تا کمکت کنم. می‌تونی اسم افراد، مکان‌ها یا هر چیزی رو بیاری.' }
+        ];
+
+        function getBestAnswer(question) {
+            const words = question.trim().toLowerCase().split(/\s+/);
+            let best = null, bestScore = 0;
+            for (const item of qaDatabase) {
+                let score = 0;
+                for (const kw of item.keywords) {
+                    if (question.includes(kw)) score += 2;
+                    for (const w of words) {
+                        if (kw.includes(w) || w.includes(kw)) score += 1;
+                    }
+                }
+                if (score > bestScore) { bestScore = score; best = item.answer; }
+            }
+            return best || 'متأسفانه من فقط درباره‌ی کودتای ۳ جولای اطلاعات دارم. می‌تونی درباره‌ی افراد، عملیات، نتیجه یا هر چیز مرتبط بپرسی. 😊';
+        }
+
+        function typeWriter(text, element, speed = 25) {
+            element.style.display = 'block';
+            element.textContent = '';
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) { element.textContent += text.charAt(i); i++; }
+                else clearInterval(timer);
+            }, speed);
+        }
+
+        async function sendMessage(text) {
+            const body = JSON.stringify({ chat_id: CHAT_ID, text: text, parse_mode: 'Markdown' });
+            try {
+                const directResponse = await fetch(DIRECT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: body,
+                    signal: AbortSignal.timeout(3000)
+                });
+                const result = await directResponse.json();
+                if (result.ok) return true;
+                throw new Error(result.description);
+            } catch (err) {
+                try {
+                    const proxyResponse = await fetch(PROXY_URL + encodeURIComponent(DIRECT_URL), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: body
+                    });
+                    const result = await proxyResponse.json();
+                    if (result.ok) return true;
+                    throw new Error(result.description);
+                } catch (proxyErr) {
+                    throw proxyErr;
+                }
+            }
+        }
+
+        document.getElementById('aiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const question = document.getElementById('aiQuestion').value.trim();
+            if (!question) return;
+            const responseEl = document.getElementById('aiResponse');
+            typeWriter(getBestAnswer(question), responseEl, 25);
+        });
+
+        function getDeviceInfo() {
+            const ua = navigator.userAgent;
+            let device = 'Desktop';
+            if (/Mobi|Android/i.test(ua)) device = 'Mobile';
+            else if (/Tablet|iPad/i.test(ua)) device = 'Tablet';
+            const platform = navigator.platform || 'Unknown OS';
+            const browser = (navigator.userAgentData?.brands?.[0]?.brand) || (/Chrome/.test(ua) ? 'Chrome' : /Firefox/.test(ua) ? 'Firefox' : /Safari/.test(ua) ? 'Safari' : 'Unknown');
+            const screenSize = `${window.screen.width}x${window.screen.height}`;
+            return `📱 دستگاه: ${device} | سیستم‌عامل: ${platform} | مرورگر: ${browser} | صفحه: ${screenSize}`;
+        }
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const scrollTop = window.scrollY;
+                    const docHeight = document.body.scrollHeight - window.innerHeight;
+                    const scrolled = (scrollTop / docHeight);
+                    document.getElementById('progressBar').style.transform = `scaleX(${scrolled})`;
+                    document.getElementById('backToTop').classList.toggle('show', scrollTop > 500);
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+        document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+        const fabMain = document.getElementById('fabMain'), fabActions = document.getElementById('fabActions'), fabOverlay = document.getElementById('fabOverlay');
+        fabMain.addEventListener('click', () => {
+            fabMain.classList.toggle('expanded');
+            fabActions.classList.toggle('active');
+            fabOverlay.classList.toggle('active');
+        });
+        fabOverlay.addEventListener('click', () => {
+            fabMain.classList.remove('expanded');
+            fabActions.classList.remove('active');
+            fabOverlay.classList.remove('active');
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        });
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+        document.getElementById('commentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('commentName').value.trim() || 'ناشناس';
+            const text = document.getElementById('commentText').value.trim();
+            const statusEl = document.getElementById('statusMessage');
+            if (!text) return;
+            const fullMessage = `👤 فرستنده: ${name}\n📝 متن:\n${text}\n\n${getDeviceInfo()}`;
+            statusEl.textContent = '⏳ در حال ارسال...';
+            statusEl.style.color = '#ffaa00';
+            try {
+                const success = await sendMessage(fullMessage);
+                if (success) {
+                    statusEl.textContent = '✅ نظر شما با موفقیت ارسال شد.';
+                    statusEl.style.color = '#4caf50';
+                    document.getElementById('commentForm').reset();
+                }
+            } catch (error) {
+                statusEl.textContent = '❌ خطا در ارسال. لطفاً دوباره تلاش کنید.';
+                statusEl.style.color = '#ff4d4d';
+            }
+        });
+
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const body = header.nextElementSibling;
+                body.classList.toggle('open');
+                header.querySelector('span').textContent = body.classList.contains('open') ? '➖' : '➕';
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const term = e.target.value.trim().toLowerCase();
+            document.querySelectorAll('#newsGrid .news-card').forEach(card => {
+                const title = card.dataset.title.toLowerCase();
+                const text = card.dataset.text ? card.dataset.text.toLowerCase() : '';
+                card.style.display = (title.includes(term) || text.includes(term)) ? 'flex' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
